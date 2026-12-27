@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System.Linq;
-using Microsoft.Unity.VisualStudio.Editor;
 public class Board : MonoBehaviour
 {   
     [Header("Current Objective")]
@@ -178,6 +177,7 @@ public class Board : MonoBehaviour
         this.currentGame.currentPlayer = (x + 1) % 2;
         this.drawOnBoard.refreshPossibles(refreshGUI);
         if(refreshGUI){
+            actionService?.Cancel();
             this.drawOnBoard.DrawLastMove();
         }
 
@@ -191,63 +191,75 @@ public class Board : MonoBehaviour
 
     public void ResetBoard(bool refreshGUI)
     {
-        for (int i = 0; i < 64; i++)
-        {
-            fields[i].SetPiece(null, true);
-        }
+        LoadPosition(FEN_Handler.GetStartPositionFen(), refreshGUI);
+    }
+
+    // Sets up any position. Returns false if the FEN is not a legal position:
+    // unreadable FEN = board unchanged, wrong side in check = normal starting position.
+    // movesMemory stays untouched, because ControllButtons.GoStart fills it right before.
+    public bool LoadPosition(string fen, bool refreshGUI)
+    {
+        if (!FEN_Handler.IsValid(fen)) return false;
+        FEN_Handler.FenData data = FEN_Handler.FENToPos(fen);
+
         whitePieces.Clear();
         blackPieces.Clear();
         whiteKing = null;
         blackKing = null;
 
-        currentGame.playedMoves.Clear();
-        //Pawns
-        for (int i = 0; i < 8; i++)
+        for (int i = 0; i < 64; i++)
         {
-            fields[i+8].SetPiece(new Pawn(this,false,i + 8), refreshGUI);
-        }
-        for (int i = 0; i < 8; i++)
-        {
-            fields[i + 48].SetPiece(new Pawn(this,true,i + 48), refreshGUI);
-        }
-        fields[0].SetPiece(new Rook(this,false,0), refreshGUI);
-        fields[1].SetPiece(new Knight(this,false,1), refreshGUI);
-        fields[2].SetPiece(new Bishop(this,false,2), refreshGUI);
-        fields[3].SetPiece(new Queen(this,false,3), refreshGUI);
-        fields[4].SetPiece(new King(this,false,4), refreshGUI);
-        fields[5].SetPiece(new Bishop(this,false,5), refreshGUI);
-        fields[6].SetPiece(new Knight(this,false,6), refreshGUI);
-        fields[7].SetPiece(new Rook(this,false,7), refreshGUI);
-
-        fields[56].SetPiece(new Rook(this,true,56), refreshGUI);
-        fields[57].SetPiece(new Knight(this,true,57), refreshGUI);
-        fields[58].SetPiece(new Bishop(this,true,58), refreshGUI);
-        fields[59].SetPiece(new Queen(this,true,59), refreshGUI);
-        fields[60].SetPiece(new King(this,true,60), refreshGUI);
-        fields[61].SetPiece(new Bishop(this,true,61), refreshGUI);
-        fields[62].SetPiece(new Knight(this,true,62), refreshGUI);
-        fields[63].SetPiece(new Rook(this,true,63), refreshGUI);
-
-        whiteKing = fields[60].piece; //WHITE AND BLACK KING 
-        blackKing = fields[4].piece;
-        for (int i = 48; i < 64; i++)
-        {
-            whitePieces.Add(fields[i].piece);
-        }
-        for (int i = 0; i < 16; i++)
-        {
-            blackPieces.Add(fields[i].piece);
-        }
-        if(refreshGUI){
-            for (int i = 16; i < 48; i++)
+            Piece piece = null;
+            if (data.pieceIds[i] != FEN_Handler.EMPTY_SQUARE_ID)
             {
-                fields[i].pieceImage.gameObject.SetActive(false);
+                piece = CreatePiece(data.pieceIds[i], data.pieceColors[i] == FEN_Handler.WHITE, i);
+                piece.hasMoved = HasMoved(piece, data.castlingRights);
+                (piece.color ? whitePieces : blackPieces).Add(piece);
+                if (piece is King) { if (piece.color) whiteKing = piece; else blackKing = piece; }
             }
+            fields[i].SetPiece(piece, refreshGUI);
         }
 
-        currentGame.currentPlayer = 0;
+        currentGame.playedMoves.Clear();
+        currentGame.currentPlayer = data.isWhiteTurn ? 0 : 1;
+        currentGame.startFen = fen;
+        currentGame.startHalfMoves = data.halfMoveClock;
+        if (refreshGUI)
+        {
+            actionService?.Cancel();
+            drawOnBoard.refreshPossibles(true);
+        }
         drawOnBoard.DrawLastMove();
-    }
 
-    
+        if (GameRules.checkOchecks(this, !data.isWhiteTurn))
+        {
+            ResetBoard(refreshGUI);
+            return false;
+        }
+        return true;
+    }
+    private Piece CreatePiece(int id, bool color, int position)
+    {
+        switch (id)
+        {
+            case 0: return new Pawn(this, color, position);
+            case 1: return new Bishop(this, color, position);
+            case 2: return new Rook(this, color, position);
+            case 3: return new Knight(this, color, position);
+            case 4: return new Queen(this, color, position);
+            default: return new King(this, color, position);
+        }
+    }
+    // Pawn (double step) and King/Rook (castling) read hasMoved and rely on standing on their starting field
+    private static bool HasMoved(Piece piece, string castlingRights)
+    {
+        int lastRow = piece.color ? 56 : 0;
+        bool kingSide = castlingRights.Contains(piece.color ? "K" : "k");
+        bool queenSide = castlingRights.Contains(piece.color ? "Q" : "q");
+
+        if (piece is Pawn) return piece.position / 8 != (piece.color ? 6 : 1);
+        if (piece is King) return piece.position != lastRow + 4 || !(kingSide || queenSide);
+        if (piece is Rook) return !(kingSide && piece.position == lastRow + 7 || queenSide && piece.position == lastRow);
+        return false;
+    }
 }

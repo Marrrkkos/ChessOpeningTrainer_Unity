@@ -2,151 +2,78 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class OpeningRandomizedMode : MonoBehaviour, IOpeningTrainer
+public class OpeningRandomizedMode : OpeningTrainerBase
 {
-    private Board board;
-    private BoardScaler boardScaler;
-    public RootSelecter rootSelecter;
+    private List<Node> pool = new();
 
-
-
-
-    private List<Node> allPossibleNodes = new();
-    private Node currentNode = new();
-    private int trys;
-    private List<Node> currentNodeSave = new();
-    private Opening opening;
-    public void InitTraining(Opening opening, int depth, Board board, BoardScaler boardScaler)
+    protected override void Bootstrap()
     {
+        lineCounter = 0;
+        rightCounter = 0;
 
-        if(opening.rootNode.children.Count == 0){rootSelecter.SetOpening(); return; }
+        pool = opening.GetAllNodes().Where(n => GetNodeDepth(n) >= 1 && GetNodeDepth(n) <= depth)   // 0 = letzter Zug der Startstellung, wird nicht abgefragt
+                                   .ToList();
+        Shuffle(pool);
+        openingLeafSize = pool.Count;
+        onGuiInitCallback?.Invoke(openingLeafSize, 0, opening.name);   // 09.12.: GUI total = positions in the pool (base had sent the leaf count)
 
-        this.board = board;
-        this.boardScaler = boardScaler;
-        this.opening = opening;
-
-        allPossibleNodes = opening.GetAllNodes();
-        this.opening = opening;
-
-        GoNextLine();
-        CalcNewTrys();
+        NextRandomNode();
     }
 
-    public void ManageNext()
+    private void NextRandomNode()
     {
-        if(trys > 0)
+        if (pool.Count == 0)
         {
-            bool movesLeft = CheckPlayerMove();
-
-            if (movesLeft)
-            {
-                return;
-            }
-            else
-            {
-                currentNodeSave.Clear();
-                GoNextLine();
-            }
-        }
-        //DoNextBotMove();
-        CalcNewTrys();
-
-        Debug.Log("Trys For Next Turn: " + trys);
-    }
-    private bool CheckPlayerMove()
-    {
-        bool match = false;
-        foreach(Node n in currentNode.children)
-        {
-            if (n.move.Equals(board.currentGame.playedMoves.Last()))
-            {   
-                currentNodeSave.Remove(n);
-                match = true;
-            }
-        }
-
-        trys--;
-        board.UndoMove(true, false);
-        
-        if(trys == 0)
-        {
-            return false;
-        }
-        return true;
-    }
-    public void ResetTraining()
-    {
-        //currentNode = opening.rootNode;
-        //lineCounter = 0;
-        //rightCounter = 0;
-        allPossibleNodes = opening.GetAllNodes();
-
-        GoNextLine();
-        CalcNewTrys();
-    }
-
-    private void GoNextLine()
-    {
-        if(allPossibleNodes.Count == 0)
-        {
-            EndTraining();
+            EndTrainingCommon();
             return;
         }
 
-        Node n = allPossibleNodes.Last();
+        Node n = pool[pool.Count - 1];
+        pool.RemoveAt(pool.Count - 1);
 
-        currentNode = n;
-        allPossibleNodes.RemoveAt(allPossibleNodes.Count-1);
-
-        board.ResetBoard(true);
-
-        List<Move> movesTillNode = new();
-        while(n.parentNode != null)
-        {
-            movesTillNode.Add(n.move);
-            n = n.parentNode;
-        }
-        for (int i = movesTillNode.Count - 1; i >= 0; i--)
-        {
-            board.DoMove(movesTillNode[i],true, false);
-        }
+        pendingNode = n;
+        ReplayAncestors(n);
     }
-    private void CalcNewTrys()
+
+    public override Move GetNextTrainingBotMove()
     {
-        trys = currentNode.children.Count;
-
-        foreach(Node n in currentNode.children)
-        {
-            currentNodeSave.Add(n);
-        }
-        if(trys == 0)
-        {
-            GoNextLine();
-        }
+        return null;
     }
-    private void EndTraining()
+
+    // 11.12.: hier gibt es keine Warteschlange – jeder eigene Repertoire-Zug aus dieser Stellung zählt
+    protected override bool AlternativeAnnehmen(Move played)
     {
-        Debug.Log("End Trainig");
-        board.ResetBoard(true);
-        foreach(Move m in opening.moves)
-        {
-            board.DoMove(m,true, false);
-        }
-        board.gameController.openingTrainingActive = false;
-        //openingResultController.SetResult(lineCounter, rightCounter, timer);
-        rootSelecter.SetOpeningResult();
-
-        Debug.Log("Training END");
+        Node andere = pendingNode.parentNode?.children.Find(c => c.move != null && c.move.Equals(played));
+        if (andere == null) return false;
+        pendingNode = andere;
+        return true;
     }
-    void Shuffle<T>(List<T> list)
+
+    protected override void OnPlayerMoveCorrect(Move played)
+    {
+        lineCounter++;
+        rightCounter++;
+        onGuiUpdateCallback?.Invoke(true, rightCounter, lineCounter - rightCounter, null);
+        NextRandomNode();
+    }
+
+    protected override void OnPlayerMoveWrong(Move played)
+    {
+        lineCounter++;
+        onGuiUpdateCallback?.Invoke(false, rightCounter, lineCounter - rightCounter, pendingNode.move);
+        NextRandomNode();
+    }
+
+    protected override void OnLineComplete()
+    {
+    }
+
+    private void Shuffle<T>(List<T> list)
     {
         for (int i = list.Count - 1; i > 0; i--)
         {
             int randomIndex = Random.Range(0, i + 1);
-
-            T temp = list[i];
-            list[i] = list[randomIndex];
-            list[randomIndex] = temp;
+            (list[i], list[randomIndex]) = (list[randomIndex], list[i]);
         }
     }
 }

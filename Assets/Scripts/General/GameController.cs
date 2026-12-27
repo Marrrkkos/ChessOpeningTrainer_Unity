@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 
@@ -18,8 +19,9 @@ public class GameController : MonoBehaviour
     public bool openingTrainingActive = false;
     public bool playerHasMoved = false;
 
+    public event Action MoveDone;
     public void OnMoveDone(Opening opening, Game currentGame)
-    {
+    {   
          /*if(openingTrainingController != null && openingTrainingActive)
             {
 
@@ -30,6 +32,7 @@ public class GameController : MonoBehaviour
                 }else{openingController.DrawOpeningArrows();}
                 return;
             }*/
+        MoveDone?.Invoke();
         if(openingController != null && opening.name != "")
         {
             openingController.DrawOpeningArrows();
@@ -38,9 +41,12 @@ public class GameController : MonoBehaviour
         {
             stockFishController.DrawStockFishArrows(currentGame.playedMoves);
         }
+        if (openingDataBaseController != null)
+            openingDataBaseController.board.drawOnBoard.arrow.ClearArrows(2);   // 11.12.: angetippter Datenbank-Pfeil gehört zur alten Stellung → weg
         if (openingDataBaseController != null && openingDataBaseActive)
         {
             openingDataBaseController.GetOpeningMoves(currentGame.playedMoves);
         }
     }
+    
 }

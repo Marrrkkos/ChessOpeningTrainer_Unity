@@ -16,6 +16,7 @@ public class OpeningLoader: MonoBehaviour
 
         board.opening = opening;
         board.ResetBoard(true);
+        board.currentGame.movesMemory.Clear();   // zurückgenommene Züge der vorigen Eröffnung
 
         foreach(Move move in opening.moves)
         {

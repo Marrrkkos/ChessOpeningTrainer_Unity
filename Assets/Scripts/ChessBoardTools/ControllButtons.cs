@@ -15,7 +15,7 @@ public class ControllButtons : MonoBehaviour
             board.currentGame.movesMemory.Add(board.currentGame.playedMoves[i]);
         }
 
-        board.ResetBoard(true);
+        board.LoadPosition(board.currentGame.startFen, true);
         if(board.opening.name != ""){
             board.gameController.openingController.DrawOpeningArrows();
         }
@@ -34,7 +34,8 @@ public class ControllButtons : MonoBehaviour
         int count = board.currentGame.movesMemory.Count;
         for (int i = 0; i < count; i++)
         {
-            board.DoMove(board.currentGame.movesMemory.Last(), true, true);
+            // v44 Design: nur der letzte Zug gleitet – vorher flogen alle Züge gleichzeitig übers Brett
+            board.DoMove(board.currentGame.movesMemory.Last(), true, i == count - 1);
         }
     }
 }

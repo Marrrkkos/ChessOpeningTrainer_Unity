@@ -23,7 +23,7 @@ public class UIButtonController : MonoBehaviour
     }
     private void SetButtons(int i, int j, int k)
     {
-        controlButtons[0].flexibleWidth = i;
+        controlButtons[0].flexibleWidth = i == 2 && Lang.German ? 3 : i;   // "Eröffnungen" is longer than "Openings"
         controlButtons[1].flexibleWidth = j;
         controlButtons[2].flexibleWidth = k;
     }

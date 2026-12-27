@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd6fa9a9b92a3964f8d04fbf870841ef, type: 3}
+  m_Name: 01_VideoPieceSet
+  m_EditorClassIdentifier: Assembly-CSharp::PieceSet
+  whitePieces:
+  - {fileID: 21300000, guid: 636522e795a2c504f93f59acf801d114, type: 3}
+  - {fileID: 21300000, guid: e2f4ae764530e73468ff0fe635ec1bcf, type: 3}
+  - {fileID: 21300000, guid: 6be9a1825c0a71b4fa5b3a058827056a, type: 3}
+  - {fileID: 21300000, guid: 5b1507c65e7a0564398fb5e611a23647, type: 3}
+  - {fileID: 21300000, guid: 7e553b053ce211e4080a6b91183150ae, type: 3}
+  - {fileID: 21300000, guid: 82a2293150fbbcd42894d97d7930956f, type: 3}
+  blackPieces:
+  - {fileID: 21300000, guid: 91070ba9aae420b4bb01805ec573d4dc, type: 3}
+  - {fileID: 21300000, guid: d0fce6a5318de054b80aa7a6e39afe50, type: 3}
+  - {fileID: 21300000, guid: fe3bb57774a528b42aea633528f82aa7, type: 3}
+  - {fileID: 21300000, guid: b9819798e0267e94c8777c0c4a46ff71, type: 3}
+  - {fileID: 21300000, guid: bf802f01381fb0f4f9e391323dbf7a0b, type: 3}
+  - {fileID: 21300000, guid: ac33bcb71a1ee154d85cec08a00d55fd, type: 3}

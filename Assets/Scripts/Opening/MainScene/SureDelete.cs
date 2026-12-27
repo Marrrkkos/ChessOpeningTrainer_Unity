@@ -1,3 +1,4 @@
+using TMPro;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -8,7 +9,7 @@ public class SureDelete: MonoBehaviour
     public BoardPreviewLoader boardPreviewLoader;
 
     public InputField inputField;
-    public Text sureText;
+    public TMP_Text sureText;
     private Opening opening;
     public void DeleteOpening()
     {
@@ -20,8 +21,11 @@ public class SureDelete: MonoBehaviour
 
         GameManager.instance.openings.Remove(opening);
         opening.DeleteOpening(opening.name);
+        TrainingStats.Current.RemoveOpening(opening.name);
 
         GameManager.instance.openingTreesData.openingNames.Remove(opening.name);
+        if (!string.IsNullOrEmpty(opening.id)) GameManager.instance.openingTreesData.deletedIds.Add(opening.id);
+        Destroy(opening.startPos);
         GameManager.instance.openingTreesData.Save();
 
         GameManager.instance.selcetedOpening = null;
@@ -37,6 +41,6 @@ public class SureDelete: MonoBehaviour
     public void SetOpeninig(Opening opening)
     {
         this.opening = opening;
-        sureText.text = "Are you Sure you want to Delete this Opening: " + opening.name;
+        sureText.text = Lang.T("Are you Sure you want to Delete this Opening: {0}", opening.name);
     }
 }

@@ -1,0 +1,9 @@
+Figurensatz „Cburnett“ (Stand 08.12.2026)
+
+Quelle: Wikimedia Commons, Originaldateien des Urhebers Colin M.L. Burnett (User:Cburnett)
+  https://commons.wikimedia.org/wiki/File:Chess_klt45.svg  (und Chess_{k,q,r,b,n,p}{l,d}t45.svg)
+Der Urheber bietet die Dateien zur Wahl unter GFDL, CC BY-SA 3.0, BSD (3-Klausel) oder GPL an.
+Wir verwenden sie unter der BSD-Lizenz (kommerzielle Nutzung erlaubt, Lizenzhinweis nötig – siehe THIRD_PARTY_NOTICES.txt im Projektordner).
+
+Erzeugt mit Werkzeuge/brett/figuren_commons_rendern.py aus Werkzeuge/brett/commons_bsd/*.svg (256 px, transparent).
+Hinweis: Die frühere Kopie aus dem lichess-Repo (GPLv2+) wird für die App NICHT mehr verwendet.

@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 public class Timer : MonoBehaviour
@@ -7,7 +8,7 @@ public class Timer : MonoBehaviour
     public bool timerIsRunning = false;
 
     [Header("UI Referenz")]
-    public Text timeText;
+    public TMP_Text timeText;
 
     void Update()
     {

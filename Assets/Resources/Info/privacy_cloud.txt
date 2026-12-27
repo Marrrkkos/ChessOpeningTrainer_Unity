@@ -1,0 +1,60 @@
+Privacy policy – Repertoire Forge
+Last updated: 15 December 2026
+
+Controller / contact
+Markus Rau
+E-mail: marrrkkos@gmail.com
+
+Without an account the developer receives none of your data. Only if you sign in, your openings and training results are also stored online, so you can use them on several devices (see "Account and sync").
+
+What the app stores
+Your openings, lines, training results and settings are stored on your device. You can use the app without an account. Uninstalling the app deletes this data from the device.
+Android backup: if backup is switched on in your Android settings, Android may also save this data in your own Google account and restore it when you install the app again. Google does this, not the developer, and you can switch it off in the Android settings. Google privacy policy: https://policies.google.com/privacy
+Backup file: with "Save backup" in the info menu you can save your openings as a file. You choose the place yourself, for example your Google Drive. The app can only access the file you pick.
+
+Account and sync (only if you sign in)
+You sign in with your Google account in the browser. Google passes on your e-mail address, your name, the address of your profile picture and an account ID. The app never sees your Google password.
+Stored online are: these sign-in details, your openings (name, side and moves) and your training results. The purpose is only to keep them the same on all your devices. Legal basis: performance of the contract, Art. 6(1)(b) GDPR.
+The data is stored by Supabase (Supabase Pte. Ltd., Singapore), which processes it on behalf of the developer, on servers in the European Union. Supabase also keeps technical logs including IP addresses for a short time. Supabase privacy policy: https://supabase.com/privacy
+The data is kept until you delete your account. You can do this at any time on the Profile page: Account > Delete account. Signing out keeps the online data, deleting the account removes it.
+
+What the app sends over the internet
+Only when you switch on "Opening DB" on the board: the moves of the current position are sent to the Lichess opening explorer (explorer.lichess.ovh, operated by Lichess.org) to show how often each move was played. As with any internet request, your IP address is visible to that server. No name, account or device ID is sent. Lichess privacy policy: https://lichess.org/privacy
+The chess engine (Stockfish) runs entirely on your device and sends nothing.
+
+What the app does not do
+No advertising, no analytics, no tracking, no in-app purchases. Your data is not sold or used for anything else. The clipboard is only read or written when you tap "Import PGN from clipboard" or "Copy all openings as PGN".
+
+Your rights
+Under the GDPR you have the right to access, rectification, erasure, restriction of processing and to lodge a complaint with a supervisory authority. You can view your data in the app, export your openings as PGN and delete your account yourself at any time. For questions, contact us by e-mail at the address above.
+
+
+Datenschutzerklärung – Repertoire Forge (Deutsch)
+Stand: 15. Dezember 2026
+
+Verantwortlicher / Kontakt
+Markus Rau
+E-Mail: marrrkkos@gmail.com
+
+Ohne Konto erhält der Entwickler keine deiner Daten. Nur wenn du dich anmeldest, werden deine Eröffnungen und Trainingsergebnisse zusätzlich online gespeichert, damit du sie auf mehreren Geräten nutzen kannst (siehe „Konto und Abgleich“).
+
+Was die App speichert
+Deine Eröffnungen, Linien, Trainingsergebnisse und Einstellungen werden auf deinem Gerät gespeichert. Du kannst die App ohne Konto nutzen. Beim Deinstallieren werden diese Daten vom Gerät gelöscht.
+Android-Sicherung: Wenn die Sicherung in deinen Android-Einstellungen eingeschaltet ist, kann Android diese Daten zusätzlich in deinem eigenen Google-Konto sichern und bei einer Neuinstallation wiederherstellen. Das macht Google, nicht der Entwickler, und du kannst es in den Android-Einstellungen ausschalten. Datenschutz bei Google: https://policies.google.com/privacy
+Sicherungsdatei: Mit „Sicherung speichern“ im Info-Menü kannst du deine Eröffnungen als Datei speichern. Den Ort wählst du selbst, zum Beispiel dein Google Drive. Die App kann nur auf die Datei zugreifen, die du auswählst.
+
+Konto und Abgleich (nur wenn du dich anmeldest)
+Du meldest dich im Browser mit deinem Google-Konto an. Google übermittelt dabei deine E-Mail-Adresse, deinen Namen, die Adresse deines Profilbilds und eine Konto-ID. Dein Google-Passwort sieht die App nie.
+Online gespeichert werden: diese Anmeldedaten, deine Eröffnungen (Name, Seite und Züge) und deine Trainingsergebnisse. Zweck ist nur, sie auf allen deinen Geräten gleich zu halten. Rechtsgrundlage: Vertragserfüllung, Art. 6 Abs. 1 lit. b DSGVO.
+Gespeichert werden die Daten bei Supabase (Supabase Pte. Ltd., Singapur), das sie im Auftrag des Entwicklers verarbeitet, auf Servern in der Europäischen Union. Supabase führt außerdem für kurze Zeit technische Protokolle mit IP-Adressen. Datenschutz bei Supabase: https://supabase.com/privacy
+Die Daten bleiben gespeichert, bis du dein Konto löschst. Das geht jederzeit auf der Profilseite: Konto > Konto löschen. Abmelden lässt die Online-Daten bestehen, das Löschen des Kontos entfernt sie.
+
+Was die App über das Internet sendet
+Nur wenn du auf dem Brett „Datenbank“ einschaltest: Die Züge der aktuellen Stellung werden an den Lichess Opening Explorer (explorer.lichess.ovh, betrieben von Lichess.org) gesendet, um anzuzeigen, wie oft jeder Zug gespielt wurde. Wie bei jeder Internetanfrage sieht dieser Server deine IP-Adresse. Name, Konto oder Geräte-ID werden nicht gesendet. Datenschutz bei Lichess: https://lichess.org/privacy
+Die Schach-Engine (Stockfish) läuft vollständig auf deinem Gerät und sendet nichts.
+
+Was die App nicht tut
+Keine Werbung, keine Analyse, kein Tracking, keine In-App-Käufe. Deine Daten werden nicht verkauft und für nichts anderes verwendet. Die Zwischenablage wird nur gelesen oder beschrieben, wenn du „PGN aus Zwischenablage einfügen“ bzw. „Alle Eröffnungen als PGN kopieren“ antippst.
+
+Deine Rechte
+Nach der DSGVO hast du das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Beschwerde bei einer Aufsichtsbehörde. Deine Daten kannst du in der App einsehen, deine Eröffnungen als PGN mitnehmen und dein Konto jederzeit selbst löschen. Bei Fragen erreichst du uns per E-Mail unter der oben genannten Adresse.

@@ -1,0 +1,4 @@
+Schach-Kanal (16.11.2026)
+figuren/*.svg – Figurensatz „cburnett“ von Colin M.L. Burnett, Lizenz GPLv2+ (laut COPYING.md von lichess-org/lila), geladen von
+  https://github.com/lichess-org/lila/tree/master/public/piece/cburnett – Nennung in jede Video-txt: „Chess pieces by Colin M.L. Burnett (GPLv2+)“.
+Zahlen: Lichess-Partien-Datenbank (CC0) über explorer.lichess.ovh; Bewertungen: Stockfish über lichess.org/api/cloud-eval.

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+  <!-- Testlogo (Platzhalter): Springerzug als L-Pfad auf einem 3x3-Brettausschnitt. Eigenentwurf, frei verwendbar. -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="#1F1813"/>
+  <g transform="translate(96 96)">
+    <rect x="0"   y="0"   width="106.7" height="106.7" fill="#2E241C"/>
+    <rect x="213.3" y="0" width="106.7" height="106.7" fill="#2E241C"/>
+    <rect x="106.7" y="106.7" width="106.7" height="106.7" fill="#2E241C"/>
+    <rect x="0"   y="213.3" width="106.7" height="106.7" fill="#2E241C"/>
+    <rect x="213.3" y="213.3" width="106.7" height="106.7" fill="#2E241C"/>
+  </g>
+  <path d="M149.3 362.7 V149.3 H236" fill="none" stroke="#FFC46B" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M226 106 L290 149.3 L226 192.6 Z" fill="#FFC46B" stroke="#FFC46B" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="149.3" cy="362.7" r="30" fill="#FFC46B"/>
+</svg>

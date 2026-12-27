@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 public class GameSenseTrainingController : MonoBehaviour
@@ -7,7 +8,7 @@ public class GameSenseTrainingController : MonoBehaviour
     public bool color;
 
     public string currentField;
-    public Text currentFiledText;
+    public TMP_Text currentFiledText;
     public RectTransform[] kingImages;
     private int kingIndex;
     public Timer timer;

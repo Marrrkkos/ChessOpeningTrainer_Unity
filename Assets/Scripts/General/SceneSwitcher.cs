@@ -16,6 +16,12 @@ public class SceneSwitcher : MonoBehaviour
         sceneA = SceneManager.GetSceneByName(sceneAName);
         sceneB = SceneManager.GetSceneByName(sceneBName);
 
+        // 08.12. Design: Szenenwechsel blendet weich über statt hart umzuschalten
+        foreach (var s in new[] { sceneA, sceneB })
+            foreach (var obj in s.GetRootGameObjects())
+                if (obj.GetComponentInChildren<Canvas>(true) && !obj.GetComponent<Einblenden>())
+                    { var e = obj.AddComponent<Einblenden>(); e.dauer = 0.25f; e.startSkala = 1f; }
+
         SetSceneState(sceneA, true);
         SetSceneState(sceneB, false);
     }
@@ -30,10 +36,15 @@ public class SceneSwitcher : MonoBehaviour
 
     private void SetSceneState(Scene scene, bool state)
     {
+        // RootSelecter starts the selected mode in OnEnable, so everything it uses has to be awake before.
+        // The order of the root objects is not the same on every device.
+        GameObject starter = null;
         foreach (GameObject obj in scene.GetRootGameObjects())
         {
-            obj.SetActive(state);
+            if (state && obj.GetComponent<RootSelecter>()) starter = obj;
+            else obj.SetActive(state);
         }
+        if (starter) starter.SetActive(true);
 
         if (state) SceneManager.SetActiveScene(scene);
     }

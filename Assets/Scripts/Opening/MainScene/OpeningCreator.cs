@@ -15,28 +15,24 @@ public class OpeningCreator : MonoBehaviour
 
     public SnapPreview snapPreview;
     private bool colorToggle = false;
-    public void SwitchColor() {
-        if (colorToggle)
-        {
-            colorImage.color = Color.white;
-            colorToggle = false;
-        }
-        else {
-            colorImage.color = Color.black;
-            colorToggle = true;
-        }
-        boardScaler.SetRotation(colorToggle);
+    public void SwitchColor() { SetColor(!colorToggle); }
+    private void SetColor(bool black)
+    {
+        colorToggle = black;
+        colorImage.color = black ? Color.black : Color.white;
+        boardScaler.SetRotation(black);
     }
 
 
     public void CreateOpening() { 
-        string name = nameInput.text;
+        string name = nameInput.text.Trim();
 
         if(name == "")
         {
             DiscardOpening();
             return;
         }
+        name = Opening.FreeName(name, GameManager.instance.openingTreesData.openingNames);
 
         List<Move> moves = board.currentGame.playedMoves;
 
@@ -54,8 +50,8 @@ public class OpeningCreator : MonoBehaviour
 
         //reset
         dummyBoard.ResetBoard(true);
-        board.ResetBoard(true);
         dummyBoardScaler.SetRotation(false);
+        DiscardOpening();
 
         GameManager.instance.openings.Add(opening);
         GameManager.instance.openingTreesData.openingNames.Add(opening.name);
@@ -63,10 +59,14 @@ public class OpeningCreator : MonoBehaviour
 
         boardPreviewLoader.LoadPreviews();
     }
+
+    // Fenster beim nächsten Öffnen leer: Name, Züge und Farbe (Farbe blieb vorher schwarz, das Brett aber weiß)
     public void DiscardOpening()
     {
         board.ResetBoard(true);
-        boardScaler.SetRotation(false);
+        board.currentGame.movesMemory.Clear();
+        nameInput.text = "";
+        SetColor(false);
     }
     public void DeleteOpening()
     {

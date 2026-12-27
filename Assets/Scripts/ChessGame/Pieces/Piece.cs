@@ -95,7 +95,7 @@ public abstract class Piece
         if (animation)
         {
             this.board.fields[move.from].piece = this;
-            this.board.fields[move.to].piece = null;
+            this.board.fields[move.to].piece = move.capturedPiece;
             int[] refreshIDS = new int[]{move.from, move.to};
             board.animationHandler.DoAnimation(this, move.to, move.from, refreshIDS);
         }

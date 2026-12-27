@@ -14,6 +14,9 @@ public class ActionService
     private List<Vector2Int> possibleMoves = new List<Vector2Int>();
 
     private int[] promotionIndexes = new int[4];
+    // v43 Design: nur lesender Zugriff für die Umwandlungs-Anzeige
+    public bool UmwandlungAktiv => promotion;
+    public int[] UmwandlungsFelder => promotionIndexes;
 
     public ActionService(Board board) { 
         this.board = board;
@@ -80,7 +83,11 @@ public class ActionService
         }
 
         int rule = IsCorrectMove();
-        if (rule >= 0)
+        if (rule >= 4)
+        {
+            showPromotion();   // wie beim Antippen (vorher beim Ziehen immer sofort Dame)
+        }
+        else if (rule >= 0)
         {
             board.DoMove(rule, m1, m2, true, true);
             board.gameController.playerHasMoved = true;
@@ -121,6 +128,21 @@ public class ActionService
     {
         promotion = false;
         int fieldID = BoardUtil.StringToIndex(fieldName);
+        HidePromotion();
+        for (int i = 0; i < 4; i++)
+        {
+            if (promotionIndexes[i] == fieldID)
+            {
+                board.DoMove(5 + i, m1, m2, true, true);
+                board.gameController.playerHasMoved = true;
+            }
+        }
+        m1 = "";   // the move is done or cancelled, lifting the finger must not start it again
+        m2 = "";
+        SetPiecesActive(board, true);
+    }
+    private void HidePromotion()
+    {
         for (int i = 0; i < 4; i++)
         {
             Field field = board.fields[promotionIndexes[i]];
@@ -133,14 +155,18 @@ public class ActionService
                 field.setPieceImage(-1, false);
             }
         }
-        for (int i = 0; i < 4; i++)
-        {
-            if (promotionIndexes[i] == fieldID)
-            {
-                board.DoMove(5 + i, m1, m2, true, true);
-                board.gameController.playerHasMoved = true;
-            }
-        }
+    }
+    // The position has changed (move, undo, new position): a selected piece or an open promotion belongs to the old one
+    public void Cancel()
+    {
+        if (m1 == "") return;
+        m1 = "";
+        m2 = "";
+        possibleMoves = new List<Vector2Int>();
+        board.fields[selectedField].selectedPieceImage.gameObject.SetActive(false);
+        if (!promotion) return;
+        promotion = false;
+        HidePromotion();
         SetPiecesActive(board, true);
     }
 

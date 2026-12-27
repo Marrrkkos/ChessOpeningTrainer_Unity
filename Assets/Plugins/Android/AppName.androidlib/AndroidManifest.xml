@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nur für den übersetzten App-Namen (res/values-de). Englisch kommt aus Player Settings > Product Name. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.repertoireforge.appname">
+    <application />
+</manifest>

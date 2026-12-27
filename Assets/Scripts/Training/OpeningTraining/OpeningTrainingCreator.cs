@@ -1,3 +1,4 @@
+using TMPro;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,7 +8,7 @@ public class OpeningTrainingCreator : MonoBehaviour
 {
     public OpeningTrainingController openingTrainingController;
     
-    public Text trainingsModeText;
+    public TMP_Text trainingsModeText;
     public InputField inputFieldDepth;
     private int currentDepth = 1;
 
@@ -30,9 +31,13 @@ public class OpeningTrainingCreator : MonoBehaviour
     public void Init()
     {
         Opening opening = GameManager.instance.selcetedOpening;
-        currentDepth = opening.GetMaxDepth(opening.rootNode);
-        depthSliderController.Init(1,currentDepth,1);
-        depthSliderController.slider.value = 1;
+        currentDepth = Mathf.Max(1, opening.GetMaxDepth(opening.GetStartNode()) - 1);   // Halbzüge nach der Startstellung (GetMaxDepth zählt den Startknoten mit)
+        // Beginnt der Gegner, gibt es bei Tiefe 1 nichts zu spielen
+        Node start = opening.GetStartNode();
+        bool opponentStarts = start.children.Count > 0 && start.children[0].move.movedPiece.color != opening.color;
+        int minDepth = opponentStarts && currentDepth > 1 ? 2 : 1;
+        depthSliderController.Init(minDepth,currentDepth,minDepth);
+        depthSliderController.slider.value = currentDepth;
     }
     public void GoNextMode()
     {
@@ -44,7 +49,7 @@ public class OpeningTrainingCreator : MonoBehaviour
         {  
             currentIndex++;
         }
-        trainingsModeText.text = modeNames[currentIndex];
+        trainingsModeText.text = Lang.T(modeNames[currentIndex]);
     }
     public void GoPreviousMode()
     {
@@ -56,6 +61,6 @@ public class OpeningTrainingCreator : MonoBehaviour
         {
             currentIndex--;
         }
-        trainingsModeText.text = modeNames[currentIndex];
+        trainingsModeText.text = Lang.T(modeNames[currentIndex]);
     }
 }

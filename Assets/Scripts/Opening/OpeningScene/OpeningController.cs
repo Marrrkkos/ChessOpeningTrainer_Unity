@@ -1,3 +1,4 @@
+using TMPro;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
@@ -5,7 +6,7 @@ using UnityEngine.UI;
 public class OpeningController : MonoBehaviour
 {
     public Board board;
-    public Text RemoveLineText;
+    public TMP_Text RemoveLineText;
         
 
     private string m1 = "";
@@ -33,7 +34,7 @@ public class OpeningController : MonoBehaviour
     {
         this.m1 = m1;
         this.m2 = m2;
-        RemoveLineText.text = "Are you sure to Remove " + m1 + " to " + m2 + " ?";
+        RemoveLineText.text = Lang.T("Are you sure to Remove {0} to {1} ?", m1, m2);
     }
     public void HideDelete()
     {
@@ -52,16 +53,8 @@ public class OpeningController : MonoBehaviour
     }
     public void RemoveFromOpening()
     {
-        if(m1 == "" || m2 == "")
-        {
-            return;
-        }
-        board.opening.Remove(board.currentGame.playedMoves, BoardUtil.StringToIndex(m1), BoardUtil.StringToIndex(m2));
-        board.drawOnBoard.arrow.raycastTarget = false;
-        DrawOpeningArrows();
-        m1 = "";
-        m1 = "";
-        RemoveLineText.text = "";
-        DrawOpeningArrows();
+        if(m1 != "" && m2 != "")
+            board.opening.Remove(board.currentGame.playedMoves, BoardUtil.StringToIndex(m1), BoardUtil.StringToIndex(m2));
+        HideDelete();   // auch ohne Auswahl, sonst fangen die Pfeile weiter alle Tipps ab
     }
 }

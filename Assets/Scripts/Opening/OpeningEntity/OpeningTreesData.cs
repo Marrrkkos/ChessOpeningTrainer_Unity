@@ -7,6 +7,7 @@ using Newtonsoft.Json;
 public class OpeningTreesData
 {
     public List<string> openingNames = new ();
+    public List<string> deletedIds = new ();   // vom Nutzer gelöscht, muss CloudSync noch in der Cloud löschen
 
     private static string PathToSaveFile => Path.Combine(Application.persistentDataPath, "openings_index.json");
 

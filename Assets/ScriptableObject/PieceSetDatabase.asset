@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PieceSetDataBase
   listOfSets:
   - {fileID: 11400000, guid: e6ba1dfe28922c940963e19eb5805070, type: 2}
+  - {fileID: 11400000, guid: c51426ae5b320db499a234630fb5d8e8, type: 2}

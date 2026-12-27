@@ -1,0 +1,48 @@
+Privacy policy – Repertoire Forge
+Last updated: 15 December 2026
+
+Controller / contact
+Markus Rau
+E-mail: marrrkkos@gmail.com
+
+The developer does not receive, store or process any of your data: everything stays on your device, in your own Google account or in a place you choose yourself, or goes directly from your device to Lichess (see below).
+
+What the app stores
+Your openings, lines, training results and settings are stored on your device. The app itself has no account and no sign-in. Uninstalling the app deletes this data from the device.
+Android backup: if backup is switched on in your Android settings, Android may also save this data in your own Google account and restore it when you install the app again. Google does this, not the developer, and you can switch it off in the Android settings. Google privacy policy: https://policies.google.com/privacy
+Backup file: with "Save backup" in the info menu you can save your openings as a file. You choose the place yourself, for example your Google Drive. The app can only access the file you pick.
+
+What the app sends over the internet
+Only when you switch on "Opening DB" on the board: the moves of the current position are sent to the Lichess opening explorer (explorer.lichess.ovh, operated by Lichess.org) to show how often each move was played. As with any internet request, your IP address is visible to that server. No name, account or device ID is sent. Lichess privacy policy: https://lichess.org/privacy
+The chess engine (Stockfish) runs entirely on your device and sends nothing.
+
+What the app does not do
+No advertising, no analytics, no tracking, no in-app purchases. The clipboard is only read or written when you tap "Import PGN from clipboard" or "Copy all openings as PGN".
+
+Your rights
+Under the GDPR you have the right to access, rectification, erasure, restriction of processing and to lodge a complaint with a supervisory authority. Since the developer holds none of your data, you can view and delete it yourself at any time on your device, in your Google account and wherever you saved a backup file. For questions, contact us by e-mail at the address above.
+
+
+Datenschutzerklärung – Repertoire Forge (Deutsch)
+Stand: 15. Dezember 2026
+
+Verantwortlicher / Kontakt
+Markus Rau
+E-Mail: marrrkkos@gmail.com
+
+Der Entwickler erhält, speichert oder verarbeitet keine deiner Daten: Alles bleibt auf deinem Gerät, in deinem eigenen Google-Konto oder an einem Ort, den du selbst auswählst, oder geht direkt von deinem Gerät an Lichess (siehe unten).
+
+Was die App speichert
+Deine Eröffnungen, Linien, Trainingsergebnisse und Einstellungen werden auf deinem Gerät gespeichert. Die App selbst hat kein Konto und keine Anmeldung. Beim Deinstallieren werden diese Daten vom Gerät gelöscht.
+Android-Sicherung: Wenn die Sicherung in deinen Android-Einstellungen eingeschaltet ist, kann Android diese Daten zusätzlich in deinem eigenen Google-Konto sichern und bei einer Neuinstallation wiederherstellen. Das macht Google, nicht der Entwickler, und du kannst es in den Android-Einstellungen ausschalten. Datenschutz bei Google: https://policies.google.com/privacy
+Sicherungsdatei: Mit „Sicherung speichern“ im Info-Menü kannst du deine Eröffnungen als Datei speichern. Den Ort wählst du selbst, zum Beispiel dein Google Drive. Die App kann nur auf die Datei zugreifen, die du auswählst.
+
+Was die App über das Internet sendet
+Nur wenn du auf dem Brett „Datenbank“ einschaltest: Die Züge der aktuellen Stellung werden an den Lichess Opening Explorer (explorer.lichess.ovh, betrieben von Lichess.org) gesendet, um anzuzeigen, wie oft jeder Zug gespielt wurde. Wie bei jeder Internetanfrage sieht dieser Server deine IP-Adresse. Name, Konto oder Geräte-ID werden nicht gesendet. Datenschutz bei Lichess: https://lichess.org/privacy
+Die Schach-Engine (Stockfish) läuft vollständig auf deinem Gerät und sendet nichts.
+
+Was die App nicht tut
+Keine Werbung, keine Analyse, kein Tracking, keine In-App-Käufe. Die Zwischenablage wird nur gelesen oder beschrieben, wenn du „PGN aus Zwischenablage einfügen“ bzw. „Alle Eröffnungen als PGN kopieren“ antippst.
+
+Deine Rechte
+Nach der DSGVO hast du das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Beschwerde bei einer Aufsichtsbehörde. Da der Entwickler keine deiner Daten hat, kannst du sie jederzeit selbst einsehen und löschen: auf deinem Gerät, in deinem Google-Konto und dort, wo du eine Sicherungsdatei abgelegt hast. Bei Fragen erreichst du uns per E-Mail unter der oben genannten Adresse.

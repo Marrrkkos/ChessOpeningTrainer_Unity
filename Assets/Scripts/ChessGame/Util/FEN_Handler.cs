@@ -16,7 +16,7 @@ public class FEN_Handler
     }
     public static string GetStartPositionFen()
     {
-        return "rnbnkqrb/pppppppp/8/8/8/8/PPPPPPPP/RNBNKQRB w KQkq - 0 1";
+        return "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
     }
     public const int EMPTY_SQUARE_ID = -1;
     public const int WHITE = 0;
@@ -76,11 +76,38 @@ public class FEN_Handler
         string enPassant = GetEnPassantString(board);
         fen.Append(" " + enPassant);
 
-        fen.Append(" 0"); 
+        fen.Append(" " + GameRules.HalfMoveClock(board.currentGame));
 
         fen.Append(" 1");
 
         return fen.ToString();
+    }
+
+    // Is the board part of the FEN usable? 8 rows with 8 fields, one king per side, no pawns on the first or last row.
+    // (Whether the side that is not to move stands in check is tested by Board.LoadPosition.)
+    public static bool IsValid(string fen)
+    {
+        if (string.IsNullOrWhiteSpace(fen)) return false;
+
+        string[] rows = fen.Trim().Split(' ')[0].Split('/');
+        if (rows.Length != 8) return false;
+
+        int whiteKings = 0, blackKings = 0;
+        for (int row = 0; row < 8; row++)
+        {
+            int fields = 0;
+            foreach (char c in rows[row])
+            {
+                if (c >= '1' && c <= '8') { fields += c - '0'; continue; }
+                if (BoardUtil.CharToInt(c) == -1) return false;
+                if ((c == 'p' || c == 'P') && (row == 0 || row == 7)) return false;
+                if (c == 'K') whiteKings++;
+                if (c == 'k') blackKings++;
+                fields++;
+            }
+            if (fields != 8) return false;
+        }
+        return whiteKings == 1 && blackKings == 1;
     }
 
     public static FenData FENToPos(string fen)
@@ -95,7 +122,7 @@ public class FEN_Handler
             data.pieceColors[k] = -1; 
         }
 
-        string[] sections = fen.Split(' ');
+        string[] sections = fen.Trim().Split(' ');
 
         string placement = sections[0];
         int squareIndex = 0;
@@ -152,14 +179,29 @@ public class FEN_Handler
             data.enPassant = "-";
         }
 
+        data.fullMoveNumber = 1;
+        if (sections.Length > 4) int.TryParse(sections[4], out data.halfMoveClock);
+        if (sections.Length > 5) int.TryParse(sections[5], out data.fullMoveNumber);
+
         return data;
     }
 
 
     private static string GetCastlingString(Board board)
     {
-        //TODO
-        return "KQkq";
+        string castling = "";
+        if (CanCastle(board, true, 63)) castling += "K";
+        if (CanCastle(board, true, 56)) castling += "Q";
+        if (CanCastle(board, false, 7)) castling += "k";
+        if (CanCastle(board, false, 0)) castling += "q";
+        return castling == "" ? "-" : castling;
+    }
+    private static bool CanCastle(Board board, bool color, int rookField)
+    {
+        Piece king = board.fields[color ? 60 : 4].piece;
+        Piece rook = board.fields[rookField].piece;
+        return king is King && king.color == color && !king.hasMoved
+            && rook is Rook && rook.color == color && !rook.hasMoved;
     }
 
     private static string GetEnPassantString(Board board)

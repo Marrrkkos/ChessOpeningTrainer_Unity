@@ -41,7 +41,7 @@ public class GameRules
     public static bool checkCheckMate(Board board, bool kingColorToCheck) {
         if (kingColorToCheck)
         {
-            foreach (Piece piece in board.whitePieces)
+            foreach (Piece piece in new List<Piece>(board.whitePieces))   // copy: trying a promotion changes the list
             {
                 int startPos = piece.position;
                 List<Vector2Int> possibleMoves = piece.getPossibleMoves();
@@ -56,7 +56,7 @@ public class GameRules
         }
         else
         {
-            foreach (Piece piece in board.blackPieces)
+            foreach (Piece piece in new List<Piece>(board.blackPieces))
             {
                 int startPos = piece.position;
                 List<Vector2Int> possibleMoves = piece.getPossibleMoves();
@@ -72,13 +72,57 @@ public class GameRules
         return true;
     }
 
+    public enum GameResult { Running, Checkmate, Stalemate, FiftyMoves, InsufficientMaterial, Repetition }   // Repetition: see EndgameTrainingController
+
+    // Result for the side to move. Checkmate comes before the fifty-move rule.
+    public static GameResult GetResult(Board board)
+    {
+        bool color = board.currentGame.playerDatas[board.currentGame.currentPlayer].color;
+
+        if (checkCheckMate(board, color))   // only means: no legal move left
+            return checkOchecks(board, color) ? GameResult.Checkmate : GameResult.Stalemate;
+
+        if (HasInsufficientMaterial(board)) return GameResult.InsufficientMaterial;
+
+        return HalfMoveClock(board.currentGame) >= 100 ? GameResult.FiftyMoves : GameResult.Running;
+    }
+
+    // Only kings, or kings and one bishop or knight
+    private static bool HasInsufficientMaterial(Board board)
+    {
+        if (board.whitePieces.Count + board.blackPieces.Count > 3) return false;
+        foreach (Piece piece in board.whitePieces) if (piece.id == 0 || piece.id == 2 || piece.id == 4) return false;
+        foreach (Piece piece in board.blackPieces) if (piece.id == 0 || piece.id == 2 || piece.id == 4) return false;
+        return true;
+    }
+
+    // Half moves since the last pawn move or capture. Calculated from the played moves, so undo needs no extra work.
+    public static int HalfMoveClock(Game game)
+    {
+        int count = 0;
+        for (int i = game.playedMoves.Count - 1; i >= 0; i--)
+        {
+            Move move = game.playedMoves[i];
+            if (move.movedPiece.id == 0 || move.capturedPiece != null) return count;
+            count++;
+        }
+        return game.startHalfMoves + count;
+    }
+
     public static bool checkOchecks(Board board, bool kingColorToCheck)    // TRUE = SCHACH
     {
         int currentPos = kingColorToCheck ? board.whiteKing.position : board.blackKing.position;
         return checkOneDiagonals(board, currentPos, kingColorToCheck) ||
                 checkLPositions(board, currentPos, kingColorToCheck) ||
                 checkVerticalPositions(board, currentPos, kingColorToCheck) ||
-                checkDiagonalPosition(board, currentPos, kingColorToCheck);
+                checkDiagonalPosition(board, currentPos, kingColorToCheck) ||
+                checkKings(board);
+    }
+    // Kings must never stand next to each other
+    private static bool checkKings(Board board)
+    {
+        Vector2Int distance = BoardUtil.IndexToPos(board.whiteKing.position) - BoardUtil.IndexToPos(board.blackKing.position);
+        return Mathf.Abs(distance.x) <= 1 && Mathf.Abs(distance.y) <= 1;
     }
     private static bool checkOneDiagonals(Board board, int currentPos, bool kingColorToCheck)
     {

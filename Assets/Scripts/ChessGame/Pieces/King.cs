@@ -234,7 +234,7 @@ public class King : Piece
                 int[] refreshIDs = new int[]{move.from, move.from - 2};
                 board.animationHandler.DoAnimation(this, move.from-2, move.from, refreshIDs);
 
-                this.board.fields[move.from - 4].piece = this.board.fields[move.from + 1].piece;
+                this.board.fields[move.from - 4].piece = this.board.fields[move.from - 1].piece;
                 this.board.fields[move.from - 1].piece = null;
                 refreshIDs = new int[]{move.from - 1, move.from - 4};
                 board.animationHandler.DoAnimation(this.board.fields[move.from - 4].piece, move.from-1, move.from-4, refreshIDs);

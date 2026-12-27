@@ -14,6 +14,9 @@ public class RootSelecter : MonoBehaviour
     public GameObject OpeningResult;
     [Header("GameSense GameObjects")]
     public GameObject GameSense;
+    [Header("Endgame GameObjects")]
+    public GameObject Endgame;
+    public EndgameTrainingController endgameTrainingController;
     [Header("GameView GameObjects")]
     //public GameObject GameView;
 
@@ -35,6 +38,10 @@ public class RootSelecter : MonoBehaviour
         {
             MainPanel.SetActive(true);
             openingLoader.LoadOpening();
+        }else if( selected == "Endgame")
+        {
+            Endgame.SetActive(true);
+            endgameTrainingController.StartExercise(GameManager.instance.selectedExercise);
         }else if(selected == "GameView")
         {
             //GameView.SetActive(true);
@@ -50,13 +57,12 @@ public class RootSelecter : MonoBehaviour
         
         //boardRootScaler.SetEngineSetUp();
 
-        MainPanel.SetActive(false); 
-        //GameSense.SetActive(false);
-        //GameView.SetActive(false);
-        InGameSettings.SetActive(false);
-        OpeningResult.SetActive(false);
-        OpeningTraining.SetActive(false);
-        OpeningTrainingCreator.SetActive(false);
+        if (endgameTrainingController) endgameTrainingController.Stop();
+        if (endgameTrainingController) endgameTrainingController.engine.Pause(false);
+
+        // Beim Beenden/Szenenwechsel sind Panels evtl. schon zerstört → nur ausblenden, was noch existiert
+        foreach (var panel in new[] { MainPanel, InGameSettings, OpeningResult, OpeningTraining, OpeningTrainingCreator, Endgame })
+            if (panel) panel.SetActive(false);
     }
     public void SetOpeningTraining()
     {
@@ -64,6 +70,7 @@ public class RootSelecter : MonoBehaviour
         OpeningTrainingCreator.SetActive(false);
         MainPanel.SetActive(false); 
         OpeningTraining.SetActive(true);
+        endgameTrainingController.engine.Pause(true);
 
         //boardRootScaler.SetTrainingSetUp();
     }
@@ -86,6 +93,7 @@ public class RootSelecter : MonoBehaviour
         OpeningResult.SetActive(false);
         InGameSettings.SetActive(false);
         MainPanel.SetActive(true);
+        endgameTrainingController.engine.Pause(false);
         
          //boardRootScaler.SetEngineSetUp();
     }

@@ -1,0 +1,69 @@
+THIRD-PARTY NOTICES
+
+
+This app includes the following third-party material.
+
+------------------------------------
+1. Chess pieces "Cburnett"
+------------------------------------
+Author: Colin M.L. Burnett (Wikimedia Commons user "Cburnett")
+Source: https://commons.wikimedia.org/wiki/Category:SVG_chess_pieces
+        (files Chess_klt45.svg, Chess_kdt45.svg, ... Chess_pdt45.svg)
+Used under: BSD 3-Clause License (one of the licenses offered by the author)
+
+Copyright (c) 2006, Colin M.L. Burnett
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+3. Neither the name of the copyright holder nor the names of its contributors
+   may be used to endorse or promote products derived from this software
+   without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+------------------------------------
+2. Font "Inter"
+------------------------------------
+Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+Licensed under the SIL Open Font License, Version 1.1.
+Full license text: see "SIL Open Font License 1.1" below
+(https://openfontlicense.org/open-font-license-official-text/)
+
+------------------------------------
+3. Stockfish chess engine
+------------------------------------
+Stockfish 18 – Copyright (C) 2004-2025 The Stockfish developers (see AUTHORS file in the
+Stockfish source)
+Website: https://stockfishchess.org
+Source code: https://github.com/official-stockfish/Stockfish
+Licensed under the GNU General Public License, Version 3 (GPLv3).
+Full license text: see "GNU General Public License v3" below
+(https://www.gnu.org/licenses/gpl-3.0.txt)
+The engine is shipped unmodified as a separate program and runs in its own
+process. The exact source code of the shipped version is available at the link
+above.
+You can get the corresponding source code of Stockfish 18 from the link above
+(tag "sf_18").
+
+------------------------------------
+4. Lichess opening explorer
+------------------------------------
+Opening statistics are loaded from the Lichess opening explorer
+(https://explorer.lichess.ovh). Lichess game data is released under
+Creative Commons CC0 (https://database.lichess.org).

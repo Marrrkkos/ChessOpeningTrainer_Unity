@@ -21,3 +21,25 @@ Thumbs.db
 
 # Stockfish Binaries ignorieren
 /[Aa]ssets/[Ss]treaming[Aa]ssets/stockfishes
+
+# Video-Aufnahmen, Screenshots, Sicherungen (lokal)
+Aufnahmen/
+
+# Stockfish-Binärdateien (>100 MB, GitHub-Limit) – neu bauen mit Werkzeuge/stockfish/android_bauen.sh
+Assets/Plugins/Android/libstockfish.so
+Werkzeuge/stockfish/*.so
+
+# Unity: Zwischenstände vom Android-Build, Absturzberichte, Wiederherstellungs-Szenen
+.utmp/
+mono_crash.*
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+
+# Fertige Builds und Signaturschlüssel (Schlüssel dürfen nie auf GitHub landen)
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Persönliche Claude-Einstellungen
+.claude/settings.local.json

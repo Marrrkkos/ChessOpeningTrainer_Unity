@@ -1,3 +1,4 @@
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 
@@ -7,7 +8,7 @@ public class SliderControllerUI : MonoBehaviour
 {
     public Slider slider;
     public InputField sliderValueInputField;
-    public Text maxText;
+    public TMP_Text maxText;
 
     private long max = 0;
     private long currentValue = 0;

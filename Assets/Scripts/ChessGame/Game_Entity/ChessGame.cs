@@ -10,6 +10,10 @@ public class Game
 
     public int result = 0;
 
+    // Stellung, mit der die Partie begonnen hat (Board.LoadPosition)
+    public string startFen = FEN_Handler.GetStartPositionFen();
+    public int startHalfMoves = 0;
+
     public struct SimpleMove { 
         public int from; 
         public int to;

@@ -35,19 +35,21 @@ public class DrawOnBoard : MonoBehaviour
     public void drawArrow(int f1, int f2, int index) {
         Vector2 pos1 = new Vector2(f1 % 8, -f1 / 8);
         Vector2 pos2 = new Vector2(f2 % 8, -f2 / 8);
-        float offSetF = 3.5f*boardScaler.cellSize;
+        // v82: Trainingsbrett wird nie über BoardScaler.ScaleBoard skaliert (cellSize = 0) → Feldgröße aus der echten Brettbreite
+        float zelle = boardScaler != null && boardScaler.cellSize > 0f ? boardScaler.cellSize : arrow.rectTransform.rect.width / 8f;
+        float offSetF = 3.5f*zelle;
         Vector2 offSet = new Vector2(offSetF, -offSetF);
         Color color = new Color();
         switch (index)
         {
             case 0: 
-                color = UnityEngine.Color.lightGreen;
+                color = UIArrow.FarbeRepertoire;   // 08.12. Design: Video-Palette
                 break;
             case 1: 
-                color = UnityEngine.Color.lightBlue;
+                color = UIArrow.FarbeEngine;
                 break;
             case 2:
-                color = UnityEngine.Color.brown;
+                color = UIArrow.FarbeDatenbank;
                 break;
             default:
                 color = UnityEngine.Color.white;
@@ -59,11 +61,27 @@ public class DrawOnBoard : MonoBehaviour
             
         }
 
-        arrow.AddArrow(BoardUtil.IndexToString(f1),BoardUtil.IndexToString(f2),pos1 * boardScaler.cellSize - offSet, pos2 * boardScaler.cellSize - offSet, color, index);
+        arrow.AddArrow(BoardUtil.IndexToString(f1),BoardUtil.IndexToString(f2),pos1 * zelle - offSet, pos2 * zelle - offSet, color, index);
     }
+    // v81 Design: wartet der Zug noch (Training: Antwort direkt nach dem eigenen Zug), bleibt die Markierung
+    // auf dem eigenen Zug, bis die Antwort-Figur losfliegt. Nur Anzeige – der Spielstand ist unverändert.
+    private Coroutine markeSpaeter;
     public void DrawLastMove()
-    {   
-        
+    {
+        if (markeSpaeter != null) { StopCoroutine(markeSpaeter); markeSpaeter = null; }
+        float warten = board.animationHandler != null ? board.animationHandler.FolgeStart - Time.time : 0f;
+        if (warten > 0f && isActiveAndEnabled) { markeSpaeter = StartCoroutine(MarkeSpaeter(warten)); return; }
+        LetztenZugMarkieren();
+    }
+    private System.Collections.IEnumerator MarkeSpaeter(float warten)
+    {
+        yield return new WaitForSeconds(warten);
+        markeSpaeter = null;
+        LetztenZugMarkieren();
+    }
+    private void LetztenZugMarkieren()
+    {
+        UIArrow.zugZeit = Time.time;   // v25 Design: neue Engine-/DB-Pfeile warten, bis die Figur gelandet ist
         board.fields[lastMove1].lastMoveImage.gameObject.SetActive(false);
         board.fields[lastMove2].lastMoveImage.gameObject.SetActive(false);
         if(board.currentGame.playedMoves.Count != 0)

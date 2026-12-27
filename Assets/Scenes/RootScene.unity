@@ -200,9 +200,16 @@ MonoBehaviour:
   openings: []
   openingTreesData:
     openingNames: []
-  selcetedOpening: 
-  stockFishActivated: 0
-  openingDataBaseActivated: 1
+  selcetedOpening:
+    color: 0
+    name: 
+    startPos: {fileID: 0}
+    moves: []
+  settings:
+    musicStrength: 0
+    soundStrength: 0
+    engineArrowCount: 0
+    engineStrength: 0
 --- !u!4 &1218856124
 Transform:
   m_ObjectHideFlags: 0

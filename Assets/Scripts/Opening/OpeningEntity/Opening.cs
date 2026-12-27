@@ -10,12 +10,13 @@ public class Opening
     private static readonly JsonSerializerSettings JsonSettings = new JsonSerializerSettings
     {
         TypeNameHandling = TypeNameHandling.Auto,
-        Formatting = Formatting.Indented,
-        ReferenceLoopHandling = ReferenceLoopHandling.Ignore
+        ReferenceLoopHandling = ReferenceLoopHandling.Ignore,
+        MaxDepth = null   // Standard ist 64 Ebenen: Linien ab ca. 16 Zügen ließen sich speichern, aber nicht mehr laden
     };
 
     public bool color;
     public string name;
+    public string id;   // stays the same when the opening is renamed, set by CloudSync
     
     [JsonIgnore] public Texture2D startPos; 
     
@@ -39,15 +40,46 @@ public class Opening
 
     private class SaveDataContainer
     {
+        public string id;
         public string name;
         public bool color;
         public List<Move> moves;
         public Node rootNode;
     }
+    // Der Name wird zum Dateinamen: Zeichen, die das Dateisystem nicht erlaubt (/ : * ? usw.), werden zu "_".
+    // Gültige Namen bleiben unverändert, damit bestehende Speicherstände weiter gefunden werden.
+    private static string SavePath(string openingName)
+    {
+        foreach (char c in Path.GetInvalidFileNameChars())
+            openingName = openingName.Replace(c, '_');
+        return Path.Combine(Application.persistentDataPath, "savegame" + openingName + ".json");
+    }
+
+    // Changes whenever anything in the saved opening changes
+    public string FileHash()
+    {
+        using var md5 = System.Security.Cryptography.MD5.Create();
+        return System.Convert.ToBase64String(md5.ComputeHash(File.ReadAllBytes(SavePath(name))));
+    }
+
+    // Freier Name für eine neue oder umbenannte Eröffnung: "Name", "Name (2)", ...
+    // Verglichen wird der Dateiname, sonst überschreiben sich z. B. "a/b" und "a_b". Gekürzt, weil Dateinamen begrenzt sind.
+    public static string FreeName(string name, IEnumerable<string> taken)
+    {
+        const int MaxLength = 60;
+        name = name.Trim();
+        if (name.Length > MaxLength) name = name.Substring(0, char.IsHighSurrogate(name[MaxLength - 1]) ? MaxLength - 1 : MaxLength).Trim();
+
+        var files = new HashSet<string>(taken.Select(SavePath), System.StringComparer.OrdinalIgnoreCase);
+        string candidate = name;
+        for (int i = 2; files.Contains(SavePath(candidate)); i++) candidate = name + " (" + i + ")";
+        return candidate;
+    }
+
     public void DeleteOpening(string openingName)
     {
-        string filename = "savegame" + openingName + ".json";
-        string path = Path.Combine(Application.persistentDataPath, filename);
+        Cloud.RequestSync();
+        string path = SavePath(openingName);
 
          if (File.Exists(path))
         {
@@ -63,25 +95,25 @@ public class Opening
     {
         SaveDataContainer data = new SaveDataContainer
         {
+            id = this.id,
             name = this.name,
             color = this.color,
             moves = this.moves,
             rootNode = this.rootNode
         };
 
-        string filename = "savegame" + openingName + ".json";
-        string path = Path.Combine(Application.persistentDataPath, filename);
+        string path = SavePath(openingName);
 
         string json = JsonConvert.SerializeObject(data, JsonSettings);
         File.WriteAllText(path, json);
+        Cloud.RequestSync();
 
         Debug.Log($"Opening {openingName} gespeichert unter: {path}");
     }
 
     public bool LoadGame(string openingName)
     {
-        string filename = "savegame" + openingName + ".json";
-        string path = Path.Combine(Application.persistentDataPath, filename);
+        string path = SavePath(openingName);
 
         if (!File.Exists(path)) return false;
 
@@ -93,6 +125,7 @@ public class Opening
 
             if (data == null) return false;
 
+            this.id = data.id;
             this.name = data.name;
             this.color = data.color;
             this.moves = data.moves ?? new List<Move>();
@@ -260,7 +293,10 @@ private int FindCounterRecursive(Node currentNode, int currentDepth, List<Move> 
 
 
 
-    public void Add(List<Move> moves) {
+    public void Add(List<Move> moves) { Add(moves, true); }
+
+    // speichern = false: mehrere Linien am Stück hinzufügen (PGN-Import) und danach einmal SaveGame
+    public void Add(List<Move> moves, bool speichern) {
         Node currentNode = rootNode;
 
         foreach (Move moveToProcess in moves) {
@@ -283,7 +319,7 @@ private int FindCounterRecursive(Node currentNode, int currentDepth, List<Move> 
                 currentNode = newNode;
             }
         }
-        SaveGame(name);
+        if (speichern) SaveGame(name);
     }
     public void Remove(List<Move> gameMoves, int nextMoveF1, int nextMoveF2) {
         Node node = rootNode;
@@ -301,10 +337,24 @@ private int FindCounterRecursive(Node currentNode, int currentDepth, List<Move> 
         foreach (Node n in node.children) { 
             if(n.move.from == nextMoveF1 && n.move.to == nextMoveF2) {
                 node.children.Remove(n);
+                SaveGame(name);   // vorher kam das return vor dem Speichern → gelöschte Linie war nach Neustart wieder da
                 return;
             }
         }
-        SaveGame(name);
+    }
+
+    // Knoten am Ende der Startstellung (opening.moves). Die Startzüge stehen auch im Baum (Konstruktor → Add),
+    // das Training beginnt aber erst danach. Fehlt die Startstellung im Baum, bleibt es beim rootNode.
+    public Node GetStartNode()
+    {
+        Node node = rootNode;
+        foreach (Move m in moves)
+        {
+            Node next = node.children.Find(c => c.move.Equals(m));
+            if (next == null) return rootNode;
+            node = next;
+        }
+        return node;
     }
     
 }

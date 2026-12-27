@@ -17,6 +17,7 @@ public class ClickHandler : MonoBehaviour, IPointerEnterHandler, IPointerExitHan
     public void Awake() {
         board = GetComponentInParent<Board>();
         ghostColor = currentPieceImage.color;
+        ghostColor.a = 0.35f;   // angehobene Figur bleibt blass auf dem Startfeld stehen
         normalColor = currentPieceImage.color;
     }
 
@@ -79,7 +80,8 @@ public void OnPointerExit(PointerEventData eventData)
     public void OnDrag(PointerEventData eventData)
     {
         Canvas canvas = currentPieceImage.canvas;
-        ghost.rectTransform.anchoredPosition += eventData.delta / canvas.scaleFactor;
+        // rotated board: turn the finger movement into the board's own direction
+        ghost.rectTransform.anchoredPosition += (Vector2)(Quaternion.Inverse(ghost.transform.parent.rotation) * (eventData.delta / canvas.scaleFactor));
     }
     public void OnEndDrag(PointerEventData eventData)
     {

@@ -31,6 +31,10 @@ public class Tests : MonoBehaviour
     void Start() {
 
         piece = board.fields[0].piece;
+
+        // They read the board every frame while the test threads are changing it
+        foreach (var display in board.GetComponentsInChildren<SchachAnzeige>(true)) display.enabled = false;
+        foreach (var display in board.GetComponentsInChildren<FehlZugAnzeige>(true)) display.enabled = false;
     }
     void Update()
     {
@@ -63,6 +67,11 @@ public class Tests : MonoBehaviour
             {
                 oneTimer = false;
                 KingsGambit();
+            }
+            else if (currentTest == 5)
+            {
+                oneTimer = false;
+                Endgame();
             }
 
         }
@@ -203,10 +212,49 @@ public class Tests : MonoBehaviour
             currentTest++;
             UndoPosition(5);
             oneTimer = true;
-            Debug.Log("END");
         });
         KingsGambit.IsBackground = true;
         KingsGambit.Start();
+    }
+    private void Endgame() {
+
+        // Rules that counting moves does not cover
+        board.LoadPosition("7k/P7/8/8/8/8/r5PP/7K b - - 0 1", withPreview);
+        board.DoMove(0, "a2", "a1", withPreview, false);
+        TestResult(GameRules.GameResult.Checkmate, "Checkmate with promotion pawn");
+
+        board.LoadPosition("7k/8/5K2/6Q1/8/8/8/8 w - - 0 1", withPreview);
+        board.DoMove(0, "g5", "g6", withPreview, false);
+        TestResult(GameRules.GameResult.Stalemate, "Stalemate");
+
+        board.LoadPosition("7k/8/8/8/8/8/R7/K7 w - - 99 80", withPreview);
+        board.DoMove(0, "a1", "b1", withPreview, false);
+        TestResult(GameRules.GameResult.FiftyMoves, "Fifty moves");
+
+        board.LoadPosition("7k/8/6K1/8/8/8/R7/8 w - - 99 80", withPreview);
+        board.DoMove(0, "a2", "a8", withPreview, false);
+        TestResult(GameRules.GameResult.Checkmate, "Checkmate on move fifty");
+
+        board.LoadPosition("8/2p5/3p4/KP5r/1R3p1k/8/4P1P1/8 w - - 0 1", withPreview);
+
+        Thread Endgame = new Thread(() =>
+        {
+            result = 674624;
+            sliderController.SetMinMax(0, result);
+            TestCurrentPos(5, result, "Endgame");
+            currentFillStand = 0;
+
+            currentTest++;
+            oneTimer = true;
+            Debug.Log("END");
+        });
+        Endgame.IsBackground = true;
+        Endgame.Start();
+    }
+    private void TestResult(GameRules.GameResult expected, string name)
+    {
+        GameRules.GameResult actual = GameRules.GetResult(board);
+        Debug.Log(name + (actual == expected ? " ✓" : " X  IS: " + actual + "  SHOULD BE: " + expected));
     }
     private void UndoPosition(int count)
     {
